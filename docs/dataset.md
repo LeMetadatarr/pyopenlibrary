@@ -17,8 +17,8 @@ One row per book work. Each row is a JSON object with these fields:
 | `author_key` | list of strings | Open Library author identifiers. |
 | `first_publish_year` | integer or null | First known publication year. |
 | `subjects` | list of strings | Up to 30 subject headings. |
-| `isbn_10` | list of strings | Up to 5 ISBN-10 values. |
-| `isbn_13` | list of strings | Reserved for ISBN-13 values (currently empty). |
+| `isbn_10` | list of strings | Up to 5 valid ISBN-10 values, without hyphens. |
+| `isbn_13` | list of strings | Up to 5 valid ISBN-13 values, without hyphens. |
 | `publisher` | list of strings | Up to 5 publisher names. |
 | `language` | list of strings | Up to 10 language codes. |
 | `number_of_pages_median` | integer or null | Median page count across editions. |
