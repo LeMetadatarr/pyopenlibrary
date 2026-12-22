@@ -18,8 +18,8 @@ The harvester writes one JSON object for each work to `openlibrary_books.jsonl`.
 | `author_key` | list | `author_key` |
 | `first_publish_year` | integer or null | `first_publish_year` |
 | `subjects` | list | the first 30 of `subject` |
-| `isbn_10` | list | the first 5 of `isbn`. It holds ISBN-10 and ISBN-13 values, see [issue 4](https://github.com/LeMetadatarr/pyopenlibrary/issues/4). |
-| `isbn_13` | list | always empty |
+| `isbn_10` | list | the first 5 valid ISBN-10 values of `isbn`, without hyphens |
+| `isbn_13` | list | the first 5 valid ISBN-13 values of `isbn`, without hyphens |
 | `publisher` | list | the first 5 of `publisher` |
 | `language` | list | the first 10 of `language`, as three-letter codes |
 | `number_of_pages_median` | integer or null | `number_of_pages_median` |
@@ -27,6 +27,10 @@ The harvester writes one JSON object for each work to `openlibrary_books.jsonl`.
 | `has_fulltext` | boolean | `has_fulltext`, `false` if absent |
 | `edition_count` | integer or null | `edition_count` |
 | `cover_i` | integer or null | `cover_i` |
+
+A value is valid when its length and check digit are correct. Spaces are also removed, and no value occurs two times in a list.
+
+A run does not change rows that the file already holds. Rows from pyopenlibrary older than 0.1.3a1 have ISBN-13 values in `isbn_10` and an empty `isbn_13`. To correct them, harvest again into a new `--output` folder.
 
 ---
 [← Prev](harvest.md) · [Home](index.md)

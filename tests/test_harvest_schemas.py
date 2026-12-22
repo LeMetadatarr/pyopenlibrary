@@ -9,9 +9,14 @@ engine change can't silently alter the output schema.
 """
 from __future__ import annotations
 
+import pytest
 from harvestkit.engine import all_sources
 
 from pyopenlibrary.harvest.openlibrary_books import OpenLibraryBooks
+
+# Printed on the books, as Open Library lists them.
+ISBN_10 = ["1481456202", "840825944X", "0141353821", "1665928018", "8417918035", "3426453967"]
+ISBN_13 = ["9781665928014", "9781442442283", "9781250301703", "9783426453964", "9781250301710", "9780306406157"]
 
 
 def test_openlibrary_map_row_schema():
@@ -24,7 +29,7 @@ def test_openlibrary_map_row_schema():
         "author_key": ["OL34184A"],
         "first_publish_year": 1970,
         "subject": [f"s{i}" for i in range(40)],
-        "isbn": [f"isbn{i}" for i in range(9)],
+        "isbn": ISBN_10 + ISBN_13,
         "publisher": [f"p{i}" for i in range(9)],
         "language": [f"l{i}" for i in range(20)],
         "number_of_pages_median": 96,
@@ -39,8 +44,8 @@ def test_openlibrary_map_row_schema():
     assert row["authors"] == ["Roald Dahl"]
     # truncation contracts preserved from the original scraper
     assert len(row["subjects"]) == 30
-    assert len(row["isbn_10"]) == 5
-    assert row["isbn_13"] == []
+    assert row["isbn_10"] == ISBN_10[:5]
+    assert row["isbn_13"] == ISBN_13[:5]
     assert len(row["publisher"]) == 5
     assert len(row["language"]) == 10
     assert row["has_fulltext"] is True
@@ -50,6 +55,46 @@ def test_openlibrary_map_row_schema():
         "language", "number_of_pages_median", "ebook_access", "has_fulltext",
         "edition_count", "cover_i",
     }
+
+
+@pytest.mark.parametrize("isbn, isbn_10, isbn_13", [
+    (["9781250301703", "125030170X", "9783426453964", "3426453967"],
+     ["125030170X", "3426453967"], ["9781250301703", "9783426453964"]),
+    (["1481456202"], ["1481456202"], []),
+    (["9781442442283"], [], ["9781442442283"]),
+    (["0-306-40615-2", "978 0 306 40615 7", "0-8044-2957-x"], ["0306406152", "080442957X"], ["9780306406157"]),
+    (["0-306-40615-2", "0306406152"], ["0306406152"], []),
+    (["979-10-90636-07-1"], [], ["9791090636071"]),
+    ([1481456202, 9780306406157], ["1481456202"], ["9780306406157"]),
+    ([], [], []),
+    (None, [], []),
+])
+def test_openlibrary_isbns_go_to_the_field_of_their_kind(isbn, isbn_10, isbn_13):
+    row = OpenLibraryBooks().map_row({"key": "/works/OL1W", "isbn": isbn})
+    assert (row["isbn_10"], row["isbn_13"]) == (isbn_10, isbn_13)
+
+
+@pytest.mark.parametrize("bad", [
+    "0306406153",  # check digit
+    "9780306406158",  # check digit
+    "030640615",  # length
+    "03064X6152",  # X is only a check digit
+    "4006381333931",  # EAN of another product
+    "979-0-2600-0043-8",  # ISMN
+    "",
+    "n/a",
+    None,
+    True,
+    12345,
+    1481456203,  # check digit
+    9780306406157.0,
+    ["0306406152"],
+    {"isbn": "0306406152"},
+])
+def test_openlibrary_invalid_isbn_is_left_out_and_the_row_stays(bad):
+    row = OpenLibraryBooks().map_row({"key": "/works/OL1W", "title": "A book", "isbn": [bad, "0306406152"]})
+    assert row["title"] == "A book"
+    assert (row["isbn_10"], row["isbn_13"]) == (["0306406152"], [])
 
 
 def test_openlibrary_map_row_drops_records_without_olid():
