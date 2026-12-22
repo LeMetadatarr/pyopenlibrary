@@ -65,6 +65,7 @@ def test_openlibrary_map_row_schema():
     (["0-306-40615-2", "978 0 306 40615 7", "0-8044-2957-x"], ["0306406152", "080442957X"], ["9780306406157"]),
     (["0-306-40615-2", "0306406152"], ["0306406152"], []),
     (["979-10-90636-07-1"], [], ["9791090636071"]),
+    ([1481456202, 9780306406157], ["1481456202"], ["9780306406157"]),
     ([], [], []),
     (None, [], []),
 ])
@@ -82,6 +83,13 @@ def test_openlibrary_isbns_go_to_the_field_of_their_kind(isbn, isbn_10, isbn_13)
     "979-0-2600-0043-8",  # ISMN
     "",
     "n/a",
+    None,
+    True,
+    12345,
+    1481456203,  # check digit
+    9780306406157.0,
+    ["0306406152"],
+    {"isbn": "0306406152"},
 ])
 def test_openlibrary_invalid_isbn_is_left_out_and_the_row_stays(bad):
     row = OpenLibraryBooks().map_row({"key": "/works/OL1W", "title": "A book", "isbn": [bad, "0306406152"]})

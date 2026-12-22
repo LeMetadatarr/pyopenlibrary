@@ -32,15 +32,19 @@ SUBJECTS = [
 ]
 
 
-def split_isbns(values: List[str]) -> Tuple[List[str], List[str]]:
+def split_isbns(values: List[Any]) -> Tuple[List[str], List[str]]:
     """Return the valid ISBN-10s and ISBN-13s, without hyphens, spaces or repeats.
 
-    A value with a wrong length, prefix or check digit is in neither list.
+    A value with a wrong type, length, prefix or check digit is in neither list.
     979-0 is the prefix of the ISMN, the number of printed music.
     """
     tens: Dict[str, None] = {}
     thirteens: Dict[str, None] = {}
     for value in values:
+        if isinstance(value, int):
+            value = str(value)
+        if not isinstance(value, str):
+            continue
         isbn = re.sub(r"[\s-]", "", value).upper()
         if re.fullmatch(r"[0-9]{9}[0-9X]", isbn):
             digits = [10 if c == "X" else int(c) for c in isbn]
