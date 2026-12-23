@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1a1](https://github.com/LeMetadatarr/pyopenlibrary/tree/1.0.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyopenlibrary/compare/1.0.0a1...1.0.1a1)
+
+**Merged pull requests:**
+
+- fix: require harvestkit 0.4.1a1 [\#9](https://github.com/LeMetadatarr/pyopenlibrary/pull/9) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.0a1](https://github.com/LeMetadatarr/pyopenlibrary/tree/1.0.0a1) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyopenlibrary/compare/0.1.3a2...1.0.0a1)
