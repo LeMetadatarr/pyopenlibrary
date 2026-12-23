@@ -66,7 +66,7 @@ The harvester honours the `HTTP_PROXY` and `HTTPS_PROXY` variables.
 
 ## Run again
 
-The checkpoint `openlibrary_books_checkpoint.json` holds the subject and the offset. Run the same command to continue. After a complete harvest, a run fetches nothing and names the file to delete. With harvestkit older than 0.1.3a1, that run fails ([harvestkit issue 4](https://github.com/LeMetadatarr/harvestkit/issues/4)).
+The checkpoint `openlibrary_books_checkpoint.json` holds the subject and the offset. Run the same command to continue. After a complete harvest, a run fetches nothing and names the file to delete.
 
 ## Errors
 
