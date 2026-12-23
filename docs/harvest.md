@@ -70,7 +70,7 @@ The checkpoint `openlibrary_books_checkpoint.json` holds the subject and the off
 
 ## Errors
 
-The harvester tries a failed request 4 times, and waits 10, 20 and 30 seconds between the tries. Then it raises the `requests` exception. A reply that is not JSON raises at once. The checkpoint stays on the failed page. A subject with no result is not an error: the harvester goes to the next subject.
+The harvester tries a failed request 4 times, and waits 10, 20 and 30 seconds between the tries. Then it raises the `requests` exception. A reply that is not JSON raises at once. A reply without a `docs` list raises `RuntimeError` at once, and the message gives the URL. The checkpoint stays on the failed page. A subject with no result is not an error: the harvester goes to the next subject.
 
 ## Publish to Hugging Face
 

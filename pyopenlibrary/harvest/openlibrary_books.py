@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlencode
 
 from harvestkit.engine import PartitionedJSONSource, register, run_cli
 
@@ -71,6 +72,14 @@ class OpenLibraryBooks(PartitionedJSONSource):
 
     def partitions(self) -> List[Dict[str, Any]]:
         return [{"subject": s} for s in SUBJECTS]
+
+    def get_json(self, url: str, params: Dict[str, Any]) -> Dict[str, Any]:
+        """A reply without a ``docs`` list is an error: the engine would read it
+        as the last page of the subject."""
+        data = super().get_json(url, params)
+        if not (isinstance(data, dict) and isinstance(data.get("docs"), list)):
+            raise RuntimeError(f"no docs list in the reply of {url}?{urlencode(params)}")
+        return data
 
     def map_row(self, d: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         keys = d.get("key") or ""
