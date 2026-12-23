@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0a1](https://github.com/LeMetadatarr/pyopenlibrary/tree/1.0.0a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyopenlibrary/compare/0.1.3a2...1.0.0a1)
+
+**Breaking changes:**
+
+- fix!: raise on an Open Library reply without a docs list [\#8](https://github.com/LeMetadatarr/pyopenlibrary/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.3a2](https://github.com/LeMetadatarr/pyopenlibrary/tree/0.1.3a2) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyopenlibrary/compare/0.1.3a1...0.1.3a2)
