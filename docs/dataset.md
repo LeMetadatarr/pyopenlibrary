@@ -1,52 +1,36 @@
-# Dataset
+# Dataset fields
+<!-- agent-hint
+covers: the fields of one openlibrary_books row and the API field of each
+source: pyopenlibrary/harvest/openlibrary_books.py (map_row)
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: harvest.md
+-->
 
-## What this repo produces
+The harvester writes one JSON object for each work to `openlibrary_books.jsonl`. `olid` is the unique key. A work with no `key` gives no row.
 
-`pyopenlibrary` harvests book records from Open Library. It queries the `/search.json` endpoint across 60+ subject seeds and deduplicates rows by Open Library work ID (OLID). The output is one JSONL file where each row is a distinct book work.
+| Field | Type | API field |
+| :--- | :--- | :--- |
+| `olid` | string | `key`, without `/works/` |
+| `title` | string or null | `title` |
+| `subtitle` | string or null | `subtitle` |
+| `authors` | list | `author_name` |
+| `author_key` | list | `author_key` |
+| `first_publish_year` | integer or null | `first_publish_year` |
+| `subjects` | list | the first 30 of `subject` |
+| `isbn_10` | list | the first 5 valid ISBN-10 values of `isbn`, without hyphens |
+| `isbn_13` | list | the first 5 valid ISBN-13 values of `isbn`, without hyphens |
+| `publisher` | list | the first 5 of `publisher` |
+| `language` | list | the first 10 of `language`, as three-letter codes |
+| `number_of_pages_median` | integer or null | `number_of_pages_median` |
+| `ebook_access` | string or null | `ebook_access` |
+| `has_fulltext` | boolean | `has_fulltext`, `false` if absent |
+| `edition_count` | integer or null | `edition_count` |
+| `cover_i` | integer or null | `cover_i` |
 
-## Dataset format
+A value is valid when its length and check digit are correct. Spaces are also removed, and no value occurs two times in a list.
 
-One row per book work. Each row is a JSON object with these fields:
+A run does not change rows that the file already holds. Rows from pyopenlibrary older than 0.1.3a1 have ISBN-13 values in `isbn_10` and an empty `isbn_13`. To correct them, harvest again into a new `--output` folder.
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `olid` | string | Open Library work identifier, with the `/works/` prefix removed. |
-| `title` | string or null | Book title. |
-| `subtitle` | string or null | Book subtitle. |
-| `authors` | list of strings | Author names. |
-| `author_key` | list of strings | Open Library author identifiers. |
-| `first_publish_year` | integer or null | First known publication year. |
-| `subjects` | list of strings | Up to 30 subject headings. |
-| `isbn_10` | list of strings | Up to 5 valid ISBN-10 values, without hyphens. |
-| `isbn_13` | list of strings | Up to 5 valid ISBN-13 values, without hyphens. |
-| `publisher` | list of strings | Up to 5 publisher names. |
-| `language` | list of strings | Up to 10 language codes. |
-| `number_of_pages_median` | integer or null | Median page count across editions. |
-| `ebook_access` | string or null | Ebook availability level, for example `borrowable`. |
-| `has_fulltext` | boolean | Whether a full-text scan exists. |
-| `edition_count` | integer or null | Number of known editions. |
-| `cover_i` | integer or null | Open Library cover image identifier. |
-
-## How to generate it
-
-Install the package and run the harvester:
-
-```bash
-pip install pyopenlibrary
-pyopenlibrary-harvest openlibrary_books \
-  --output ~/.cache/metadatarr/scrapers/
-```
-
-The harvest is resumable. You can stop it with Ctrl-C and rerun the same command to continue from the last checkpoint.
-
-## Worth publishing on Hugging Face?
-
-Yes. Open Library data is openly licensed and the dataset provides a large bibliographic catalog with authors, subjects, ISBNs, and edition metadata. It is useful for retrieval and recommendation research.
-
-## ML tasks served
-
-- Book recommendation and retrieval.
-- Subject and genre classification.
-- Citation and ISBN matching.
-- Named entity recognition on titles and author names.
-- Language identification and catalog enrichment.
+---
+[← Prev](harvest.md) · [Home](index.md)

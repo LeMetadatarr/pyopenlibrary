@@ -1,0 +1,108 @@
+[
+ {
+  "url": "https://openlibrary.org/search.json",
+  "query": {
+   "fields": "*",
+   "subject": "fiction",
+   "limit": 100,
+   "offset": 0
+  },
+  "status": 200,
+  "body": {
+   "docs": [
+    {
+     "key": "/works/OL17508740W",
+     "title": "The Summer I Turned Pretty Trilogy",
+     "author_name": [
+      "Jenny Han"
+     ],
+     "author_key": [
+      "OL1425972A"
+     ],
+     "first_publish_year": 2009,
+     "subject": [
+      "Children's fiction",
+      "Friendship, fiction",
+      "Love, fiction",
+      "Interpersonal relations, fiction",
+      "Seashore, fiction",
+      "Vacations, fiction"
+     ],
+     "isbn": [
+      "9781665928014",
+      "1481456202",
+      "9781442442283",
+      "840825944X",
+      "0141353821",
+      "1665928018"
+     ],
+     "publisher": [
+      "Booket",
+      "Simon & Schuster Books for Young Readers",
+      "Simon & Schuster Books For Young Readers",
+      "Simon & Schuster",
+      "Simon&SchusterBooksforYoungReaders",
+      "Penguin Books"
+     ],
+     "language": [
+      "spa",
+      "eng"
+     ],
+     "number_of_pages_median": 863,
+     "ebook_access": "printdisabled",
+     "has_fulltext": true,
+     "edition_count": 12,
+     "cover_i": 7719210
+    },
+    {
+     "key": "/works/OL19096402W",
+     "title": "The Silent Patient",
+     "author_name": [
+      "Alex Michaelides"
+     ],
+     "author_key": [
+      "OL7471384A"
+     ],
+     "first_publish_year": 2018,
+     "subject": [
+      "Fiction, psychological",
+      "Fiction, thrillers",
+      "London (england), fiction",
+      "Artists, fiction",
+      "Marriage, fiction",
+      "New York Times bestseller"
+     ],
+     "isbn": [
+      "8417918035",
+      "9781250301703",
+      "3426453967",
+      "125030170X",
+      "9783426453964",
+      "9781250301710"
+     ],
+     "publisher": [
+      "DEBOLSILLO",
+      "Àmsterdam",
+      "Celadon Books",
+      "Independently Published",
+      "Domingo Yayinevi",
+      "Alfaguara"
+     ],
+     "language": [
+      "tur",
+      "cat",
+      "ger",
+      "est",
+      "por",
+      "eng"
+     ],
+     "number_of_pages_median": 352,
+     "ebook_access": "no_ebook",
+     "has_fulltext": false,
+     "edition_count": 26,
+     "cover_i": 9407338
+    }
+   ]
+  }
+ }
+]
