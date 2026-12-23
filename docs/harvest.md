@@ -70,7 +70,7 @@ The checkpoint `openlibrary_books_checkpoint.json` holds the subject and the off
 
 ## Errors
 
-The harvester tries a failed request 4 times, and waits 10, 20 and 30 seconds between the tries. Then it raises the `requests` exception. The checkpoint stays on the failed page. A subject with no result is not an error: the harvester goes to the next subject.
+The harvester tries a failed request 4 times, and waits 10, 20 and 30 seconds between the tries. Then it raises the `requests` exception. A reply that is not JSON raises at once. The checkpoint stays on the failed page. A subject with no result is not an error: the harvester goes to the next subject.
 
 ## Publish to Hugging Face
 
@@ -84,7 +84,7 @@ python -m harvestkit.publish --name openlibrary_books --output data --dry-run
 An upload needs `--license`. For a licence that has no Hugging Face ID, give its name and a link:
 
 ```bash
-python -m harvestkit.publish --name openlibrary_books --output data --license other --license-name "Open Library licensing" --license-link https://openlibrary.org/developers/licensing --source-name "Open Library" --source-url https://openlibrary.org
+python -m harvestkit.publish --name openlibrary_books --output data --license other --license-name open-library-licensing --license-link https://openlibrary.org/developers/licensing --source-name "Open Library" --source-url https://openlibrary.org
 ```
 
 The command uploads a private dataset to `LeData/media-metadata-openlibrary-books`.
